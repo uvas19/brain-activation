@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain game picture cards</title>
+<meta name="claude:search" content="Printable follow-along picture cards for 36 short brain games and calm-down breathing games a parent can play with one child at home. Each card shows three illustrated steps with stick figures and props, colour-coded by skill and grouped by age band. Tap Follow along to step through a game full screen, like flash cards or an activity card deck.">
+<meta name="description" content="36 short brain games and calm-down breathing games to play with your child at home, each shown in three pictures.">
+<meta name="theme-color" content="#ffd23f" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2a2550" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Brain Cards">
+<meta property="og:title" content="Brain game picture cards">
+<meta property="og:description" content="36 short brain games to play with your child at home, each shown in three pictures.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preload" href="fonts/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Baloo 2";src:url(fonts/baloo-2.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff8e7,#15132a);--hero:light-dark(#ffd23f,#2a2550);--ink:light-dark(#1d1a2f,#f3f0ff);--mute:light-dark(#5b566f,#b9b3d6);--card:light-dark(#ffffff,#221f3d);--paper:light-dark(#ffffff,#221f3d);--line:light-dark(#ece6d6,#37325c);--acc:#ff5a36;--L:#1e88e5;--R:#e53935;--stick:#d9a066}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:126px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--hero)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.hero p{max-width:34em;font-size:17px;margin:14px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-weight:800}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:28px;height:6px;border-radius:3px;display:inline-block}
+.hero svg{width:100%;height:auto;max-height:340px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:240px}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp b{font-size:14px;margin-right:2px}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97)}
+.f{min-height:44px;padding:6px 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px}
+.f[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section.age{margin-top:8px}
+section.age h2{font-size:clamp(28px,3.4vw,40px);margin:8px 0 4px}
+section.age>.wrap>p{margin:0 0 18px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:20px}
+.card{container-type:inline-size;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute)}
+.chip{background:var(--c);color:#fff;font-weight:800;padding:3px 10px;border-radius:12px;font-size:14px}
+.card h3{font-size:26px;font-weight:800}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps li{display:flex;flex-direction:column;gap:6px}
+.steps svg{width:100%;height:auto;background:var(--bg);border-radius:14px}
+.steps p{margin:0;font-size:15px;line-height:1.35}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:14px;margin-right:6px;vertical-align:1px}
+@container (max-width:460px){ol.steps{grid-template-columns:1fr}.steps li{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:center;gap:12px}}
+.go{align-self:flex-start;min-height:48px;padding:8px 20px;border-radius:24px;border:0;background:var(--c);color:#fff;font-weight:800;font-size:16px}
+.mat{font-size:14px;color:var(--mute);margin:0}
+.why{margin:0;font-size:14.5px;line-height:1.4;background:light-dark(#f6f1e3,#2b2750);border-radius:12px;padding:8px 12px}
+.today{background:var(--card);border-bottom:2px solid var(--line)}
+.tdw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.tdpick{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center}
+.tdpick svg{width:100%;height:auto;background:var(--bg);border-radius:14px}
+.eyebrow{margin:0 0 4px;font-weight:800;color:var(--acc);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.today h2{font-size:clamp(26px,3vw,34px)}
+.tdpick .why{margin-top:8px}
+.tdbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tdbtn .go{align-self:auto}
+.stkbox h3{font-size:22px;margin-bottom:8px}
+.stk{display:grid;grid-template-columns:repeat(7,minmax(0,46px));gap:6px}
+.stk div{display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:800;color:var(--mute)}
+.stk div.td{color:var(--ink)}
+.stk svg{width:100%;max-width:40px;height:auto}
+.streak{margin:10px 0 0;font-weight:800}
+#ov .ovw{margin:4px 0 0;color:var(--mute);font-size:15px;max-width:44em}
+@media(max-width:820px){.tdw{grid-template-columns:1fr}}
+@media(max-width:460px){.tdpick{grid-template-columns:1fr}.tdpick svg{max-width:240px}}
+.foot{color:var(--mute);font-size:14px}
+#ov{position:fixed;inset:0;overscroll-behavior:contain;z-index:20;background:var(--bg);display:none;flex-direction:column;padding:16px max(4vw,16px)}
+#ov.on{display:flex}
+#ov .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#ov h3{font-size:clamp(24px,4vw,38px)}
+#ov .stage{flex:1;display:grid;place-items:center;min-height:120px;margin-top:12px;container-type:size}
+#ov .stage svg{width:min(100cqw,133.3cqh,900px);height:auto;background:var(--card);border-radius:24px}
+#ov .cap{font-size:clamp(18px,2.6vw,26px);font-weight:800;text-align:center;max-width:30em;margin:12px auto 0}
+#ov .nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+#ov .hd .f{flex:none;align-self:flex-start}
+#ov .nav button{min-width:120px;min-height:56px;border-radius:28px;font-size:18px}
+#ov #ovn{background:var(--c);border-color:var(--c);color:#fff}
+#ov #ovp:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--c)}
+/* tablets and phones: each filter group is one row that slides sideways */
+@media(max-width:1100px){
+ .bar{padding-block:8px}
+ .bar .wrap{flex-flow:column nowrap;align-items:stretch;gap:6px}
+ .grp{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 3px}
+ .grp::-webkit-scrollbar{display:none}
+ .grp .f,.grp b{flex:none}
+ #skills{padding-right:36px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+}
+@media(max-width:600px){
+ .hero p{font-size:16px}
+ .hero svg{max-height:180px}
+ .grp b{display:none}
+ .grid{gap:14px}
+ .card{padding:14px;border-radius:18px}
+ .card .go{align-self:stretch}
+ .tdbtn button{flex:1 1 140px;min-height:48px}
+ .stk{grid-template-columns:repeat(7,minmax(0,1fr))}
+ .stk div{font-size:12px}
+ #ov{padding:12px 16px 16px}
+ #ov .nav button{flex:1;min-width:0}
+}
+/* phone held sideways: picture on the left, words and buttons on the right */
+@media(max-height:520px) and (orientation:landscape){
+ .bar{position:static}
+ html{scroll-padding-top:8px}
+ #ov.on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:20px;padding-block:12px}
+ #ov .stage{grid-column:1;grid-row:1/4;margin:0}
+ #ov .hd,#ov .cap,#ov .nav{grid-column:2}
+ #ov .hd h3{font-size:22px}
+ #ov .ovw{display:none}
+ #ov .cap{align-self:center;margin:0;font-size:18px;line-height:1.35;max-height:100%;overflow-y:auto}
+ #ov .nav{margin-top:8px;gap:10px}
+ #ov .nav button{flex:1;min-width:0;min-height:48px}
+}
+@media print{.bar,.go,#ov,.hero svg,.today{display:none}body{background:#fff}.grid{grid-template-columns:1fr 1fr}.card{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5a36"/></marker></defs></svg>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Brain game picture cards</h1>
+    <p>36 short games to play with your child at home, each shown in three pictures. Pick a card, press <b>Follow along</b>, and go one step at a time together. The new <b>Calm</b> cards are for winding down, and there's a game picked for you each day below.</p>
+    <div class="key"><span><i style="background:var(--L)"></i>Blue arm or leg = left</span><span><i style="background:var(--R)"></i>Red arm or leg = right</span></div>
+  </div>
+  <div id="hero"></div>
+</div></header>
+
+<nav class="bar" aria-label="Filter cards"><div class="wrap">
+  <div class="grp" id="ages"><b>Age</b></div>
+  <div class="grp" id="skills"><b>Skill</b></div>
+</div></nav>
+
+<section class="band today" aria-labelledby="tdh"><div class="wrap tdw">
+  <div class="tdpick"><div id="tdimg"></div><div><p class="eyebrow">Today's 5 minutes</p><div class="top" id="tdm"></div><h2 id="tdh"></h2><p class="why" id="tdw"></p>
+   <div class="tdbtn"><button class="go" id="tdgo">Start today's game</button><button class="f" id="tdnext">Pick another</button></div></div></div>
+  <div class="stkbox"><h3>Sticker chart</h3><div class="stk" id="stk"></div><p class="streak" id="streak"></p></div>
+</div></section>
+
+<main id="main"></main>
+
+<footer class="band"><div class="wrap foot">Print from your browser's menu for paper cards, two to a page. These are play activities, not a treatment for any learning or attention condition.</div></footer>
+
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt">
+  <div class="hd"><div><div class="top" id="ovm"></div><h3 id="ovt"></h3><p class="ovw" id="ovw"></p></div><button class="f" id="ovx">Close</button></div>
+  <div class="stage" id="ovs"></div>
+  <p class="cap" id="ovc"></p>
+  <div class="nav"><button class="f" id="ovp">Back</button><div class="dots" id="ovd"></div><button class="f" id="ovn">Next</button></div>
+</div>
+
+<script>
+{
+const SK={Memory:'#e83f6f',Attention:'#e07b00',Logic:'#2f6fde',Coordination:'#1f9e5a','Cross-body':'#7a4bd1',Creativity:'#0a9bb0',Calm:'#a0522d'};
+const INK='var(--ink)',PAP='var(--paper)';
+const C1='#ff6b6b',C2='#4d96ff',C3='#ffc93d',C4='#5cc27a',C5='#b57bff';
+
+/* ---------- stick figure ---------- */
+const B={h:[0,-10],n:[0,0],p:[0,28],le:[10,12],lh:[14,24],re:[-10,12],rh:[-14,24],lk:[6,42],lf:[8,56],rk:[-6,42],rf:[-8,56]};
+const P={
+ stand:{},
+ up:{le:[10,-8],lh:[14,-20],re:[-10,-8],rh:[-14,-20]},
+ star:{le:[14,-2],lh:[26,-10],re:[-14,-2],rh:[-26,-10],lk:[10,42],lf:[18,55],rk:[-10,42],rf:[-18,55]},
+ dance:{le:[13,2],lh:[22,-8],re:[-12,10],rh:[-4,17],lk:[10,40],lf:[6,56],rk:[-6,42],rf:[-12,56]},
+ tiny:{h:[0,6],n:[0,16],p:[0,36],le:[8,26],lh:[9,38],re:[-8,26],rh:[-9,38],lk:[12,44],lf:[8,56],rk:[-12,44],rf:[-8,56]},
+ frog:{h:[0,6],n:[0,16],p:[0,36],le:[8,30],lh:[3,56],re:[-8,30],rh:[-3,56],lk:[13,42],lf:[9,56],rk:[-13,42],rf:[-9,56]},
+ seat:{lk:[9,32],lf:[9,48],rk:[-9,32],rf:[-9,48],lh:[9,30],le:[14,16],rh:[-9,30],re:[-14,16]},
+ seatX:{lk:[9,32],lf:[9,48],rk:[-9,32],rf:[-9,48],lh:[-9,30],le:[6,19],rh:[9,30],re:[-6,19]},
+ elR:{lk:[8,24],lf:[8,40],re:[6,22],rh:[-4,10],le:[12,10],lh:[20,2]},
+ elL:{rk:[-8,24],rf:[-8,40],le:[-6,22],lh:[4,10],re:[-12,10],rh:[-20,2]},
+ hkR:{lk:[8,26],lf:[8,42],re:[-4,14],rh:[7,25],le:[13,8],lh:[21,-2]},
+ hkL:{rk:[-8,26],rf:[-8,42],le:[4,14],lh:[-7,25],re:[-13,8],rh:[-21,-2]},
+ flam:{lk:[12,38],lf:[3,45],le:[14,4],lh:[27,4],re:[-14,4],rh:[-27,4]},
+ ne1:{rh:[-1,-9],re:[-12,6],lh:[-8,-12],le:[4,6]},
+ ne2:{lh:[1,-9],le:[12,6],rh:[8,-12],re:[-4,6]},
+ clap:{le:[9,12],lh:[1,8],re:[-9,12],rh:[-1,8]},
+ hb1:{lh:[3,-19],le:[14,-6],rh:[-3,18],re:[-14,10]},
+ hb2:{rh:[-3,-19],re:[-14,-6],lh:[3,18],le:[14,10]},
+ toss:{re:[-12,4],rh:[-20,-6]},
+ catch:{le:[10,6],lh:[16,-2],re:[-10,6],rh:[-16,-2]},
+ eight:{re:[-12,2],rh:[-24,-4]},
+ eight2:{le:[8,8],lh:[1,-4],re:[-8,8],rh:[-1,-4]},
+ point:{re:[-12,4],rh:[-23,0]},
+ think:{re:[-10,12],rh:[-3,-3]},
+ reach:{re:[-10,2],rh:[-14,-10]},
+ juggle:{le:[12,12],lh:[18,6],re:[-12,12],rh:[-18,6]},
+ bear:{h:[-22,30],n:[-14,32],p:[14,24],le:[-16,44],lh:[-18,56],re:[-12,44],rh:[-14,56],lk:[18,40],lf:[22,56],rk:[14,40],rf:[18,56]},
+ lie:{h:[-30,48],n:[-20,50],p:[10,50],le:[-10,46],lh:[-2,43],re:[-9,47],rh:[0,44],lk:[22,42],lf:[34,52],rk:[24,43],rf:[36,53]},
+ smell:{re:[-9,8],rh:[-5,-6]},
+ hh:{re:[-9,12],rh:[1,12]},
+ crab:{h:[-24,28],n:[-14,32],p:[12,38],le:[-18,46],lh:[-21,56],re:[-14,46],rh:[-17,56],lk:[22,28],lf:[27,56],rk:[18,30],rf:[23,56]}
+};
+const seg=(a,b)=>`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;
+function fig(x,s,name,o={}){
+  const q={...B,...P[name]},y=(o.g??84)-56*s-(o.lift||0);
+  const cl=o.cross?'var(--L)':(o.col||INK),cr=o.cross?'var(--R)':(o.col||INK),ct=o.col||INK;
+  const st=(d,c)=>`<path d="${d}" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const [hx,hy]=q.h, side=name=='bear'||name=='crab';
+  const face=side?`<circle cx="${hx-3}" cy="${hy-1}" r="1.1" fill="${INK}"/>`:
+    (o.shut?`<path d="M${hx-4.5} ${hy-1}h3M${hx+1.5} ${hy-1}h3" stroke="${INK}" stroke-width="1.3" stroke-linecap="round"/>`:
+    `<circle cx="${hx-3}" cy="${hy-1}" r="1.1" fill="${INK}"/><circle cx="${hx+3}" cy="${hy-1}" r="1.1" fill="${INK}"/>`)+
+    `<path d="M${hx-3} ${hy+2.5}q3 2.5 6 0" stroke="${INK}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">`+
+   st(`M${q.n[0]} ${q.n[1]}L${q.le[0]} ${q.le[1]}L${q.lh[0]} ${q.lh[1]}`,cl)+
+   st(`M${q.p[0]} ${q.p[1]}L${q.lk[0]} ${q.lk[1]}L${q.lf[0]} ${q.lf[1]}`,cl)+
+   st(`M${q.p[0]} ${q.p[1]}L${q.rk[0]} ${q.rk[1]}L${q.rf[0]} ${q.rf[1]}`,cr)+
+   st(`M${q.n[0]} ${q.n[1]}L${q.p[0]} ${q.p[1]}`,ct)+
+   st(`M${q.n[0]} ${q.n[1]}L${q.re[0]} ${q.re[1]}L${q.rh[0]} ${q.rh[1]}`,cr)+
+   `<circle cx="${hx}" cy="${hy}" r="8" fill="${PAP}" stroke="${ct}" stroke-width="3"/>`+face+`</g>`;
+}
+
+/* ---------- props ---------- */
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||8}" text-anchor="${o.a||'middle'}" fill="${o.c||INK}" font-weight="800" font-family="Nunito,sans-serif">${t}</text>`;
+const bub=(cx,y,t,tail='l',fs=8)=>{const w=t.length*fs*.52+12;cx=Math.max(w/2+2,Math.min(118-w/2,cx));const x=cx-w/2,tx=tail=='l'?x+w*.25:x+w*.7,d=tail=='l'?-5:5;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${fs*2}" rx="${fs}" fill="${PAP}" stroke="${INK}" stroke-width="1.5"/>`+
+  (tail=='n'?'':`<path d="M${tx} ${y+fs*2-.8}L${tx+d} ${y+fs*2+6}L${tx+6} ${y+fs*2-.8}" fill="${PAP}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`)+
+  T(cx,y+fs*1.36,t,{fs})};
+const thk=(cx,y,inner,w=40,h=26,tx)=>`<ellipse cx="${cx}" cy="${y+h/2}" rx="${w/2}" ry="${h/2}" fill="${PAP}" stroke="${INK}" stroke-width="1.5"/><circle cx="${tx??cx-w/3}" cy="${y+h+4}" r="2.6" fill="${PAP}" stroke="${INK}" stroke-width="1.3"/><circle cx="${(tx??cx-w/3)-3}" cy="${y+h+9}" r="1.6" fill="${PAP}" stroke="${INK}" stroke-width="1.2"/>`+inner;
+const ball=(x,y,r=6,c=C1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="1.5"/><path d="M${x-r*.5} ${y-r*.3}q${r*.3} -${r*.4} ${r*.6} -${r*.3}" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+const blk=(x,y,s=11,c=C2)=>`<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" rx="2" fill="${c}" stroke="${INK}" stroke-width="1.5"/>`;
+const star=(x,y,r=7,c=C3)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p.push((x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1))}return `<polygon points="${p.join(' ')}" fill="${c}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`};
+const car=(x,y,c=C4)=>`<path d="M${x-10} ${y+3}v-5h4l3-4h7l3 4h3v5z" fill="${c}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${x-5}" cy="${y+4}" r="2.6" fill="${INK}"/><circle cx="${x+5}" cy="${y+4}" r="2.6" fill="${INK}"/>`;
+const heart=(x,y,c=C5)=>`<path d="M${x} ${y+6}c-9-6-9-13-4.5-13c2.5 0 4.5 2 4.5 4c0-2 2-4 4.5-4c4.5 0 4.5 7-4.5 13z" fill="${c}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
+const apple=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="${C1}" stroke="${INK}" stroke-width="1.5"/><path d="M${x} ${y-6}l1-3M${x+1} ${y-8}q3-2 5 0q-3 2-5 0" stroke="${INK}" stroke-width="1.2" fill="${C4}"/>`;
+const tray=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#f1d9a8" stroke="${INK}" stroke-width="1.5"/>`;
+const cloth=(x,y,w,h,c='#7fc8f8')=>`<path d="M${x} ${y+h}q-2-${h*.6} 4-${h}q${w*.25} -4 ${w/2-4} 0q${w*.25} 4 ${w/2-4} 0q6 ${h*.4} 4 ${h}q-${w/4} 4 -${w/2} 0q-${w/4} -4 -${w/2} 0z" fill="${c}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
+const arr=(x1,y1,x2,y2,b=0)=>`<path d="M${x1} ${y1}Q${(x1+x2)/2} ${(y1+y2)/2-b} ${x2} ${y2}" fill="none" stroke="#ff5a36" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ah)"/>`;
+const note=(x,y,c=INK)=>`<path d="M${x} ${y}v-11l7-2v11" stroke="${c}" stroke-width="1.8" fill="none"/><ellipse cx="${x-2}" cy="${y}" rx="2.8" ry="2.2" fill="${c}"/><ellipse cx="${x+5}" cy="${y-2}" rx="2.8" ry="2.2" fill="${c}"/>`;
+const paper=(x,y,w,h,r=-3)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#fffdf6" stroke="${INK}" stroke-width="1.5" transform="rotate(${r} ${x+w/2} ${y+h/2})"/>`;
+const pencil=(x,y,a=35)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="-2.5" y="-22" width="5" height="18" fill="${C3}" stroke="${INK}" stroke-width="1.2"/><path d="M-2.5 -4L0 2L2.5 -4z" fill="#f4d3a0" stroke="${INK}" stroke-width="1.2"/></g>`;
+const timer=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="10" fill="${PAP}" stroke="${INK}" stroke-width="1.8"/><rect x="${x-2.5}" y="${y-14}" width="5" height="3" fill="${INK}"/><path d="M${x} ${y}v-6M${x} ${y}l4 3" stroke="#ff5a36" stroke-width="1.8" stroke-linecap="round"/>`+(t?T(x,y+21,t):'');
+const chk=(x,y,c='#1f9e5a')=>`<path d="M${x-5} ${y}l4 4l7-8" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const xx=(x,y,c='#e53935')=>`<path d="M${x-4} ${y-4}l8 8M${x+4} ${y-4}l-8 8" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+const zip=(x,y)=>`<path d="M${x} ${y}h-10M${x} ${y+5}h-14M${x} ${y+10}h-8" stroke="#ff5a36" stroke-width="2" stroke-linecap="round"/>`;
+const bead=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${c}" stroke="${INK}" stroke-width="1.5"/>`;
+const sk=(x1,y1,x2,y2,c='var(--stick)')=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="1.8" fill="#e53935"/>`;
+const chair=(x,s=1)=>{const y=84-56*s+28*s;return `<path d="M${x-14*s} ${y+2*s}h${28*s}M${x-12*s} ${y+2*s}V84M${x+12*s} ${y+2*s}V84" stroke="#a8774a" stroke-width="3" stroke-linecap="round"/>`};
+const gnd=`<path d="M6 84H114" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/>`;
+const clapb=(x,y)=>`<path d="M${x} ${y-9}l2.5 5 5.5-2-2 5.5 5 2.5-5 2.5 2 5.5-5.5-2-2.5 5-2.5-5-5.5 2 2-5.5-5-2.5 5-2.5-2-5.5 5.5 2z" fill="${C3}" stroke="${INK}" stroke-width="1.2" stroke-linejoin="round"/>`;
+const scarf=(x,y,c,r=0)=>`<path d="M${x-6} ${y-4}q6-5 12 0q-3 5 0 9q-6 4-12 0q3-5 0-9z" fill="${c}" stroke="${INK}" stroke-width="1.3" transform="rotate(${r} ${x} ${y})"/>`;
+const sock=(x,y,c=C5)=>`<path d="M${x-3} ${y-10}h7v9l5 4q2 4-3 4h-6q-3 0-3-4z" fill="${c}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
+const bag=(x,y)=>`<path d="M${x-16} ${y-14}q-4 0-4 6l2 18q1 4 6 4h24q5 0 6-4l2-18q0-6-4-6z" fill="#c98b4f" stroke="${INK}" stroke-width="1.5"/><path d="M${x-16} ${y-14}q16 6 32 0" stroke="${INK}" stroke-width="1.5" fill="none"/>`;
+const eye=(x,y)=>`<path d="M${x-7} ${y}q7-6 14 0q-7 6-14 0z" fill="${PAP}" stroke="${INK}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="2.4" fill="${INK}"/>`;
+const inf=(x,y,w,h,c='#ff5a36')=>`<path d="M${x} ${y}c${w*.25} -${h} ${w*.5} -${h} ${w*.5} 0s-${w*.25} ${h} -${w*.5} 0s-${w*.25} -${h} -${w*.5} 0s${w*.25} ${h} ${w*.5} 0" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="4 3" stroke-linecap="round"/>`;
+const mirror=(x,y)=>`<rect x="${x-14}" y="${y-22}" width="28" height="22" rx="3" fill="#cfe9f7" stroke="${INK}" stroke-width="1.5"/><path d="M${x-8} ${y-16}l6-4M${x-6} ${y-10}l9-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M${x-6} ${y}l-4 6M${x+6} ${y}l4 6" stroke="${INK}" stroke-width="1.5"/>`;
+const starOut=(x,y,r,c=INK,d='')=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p.push((x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1))}return `<polygon points="${p.join(' ')}" fill="none" stroke="${c}" stroke-width="1.8" stroke-dasharray="${d}" stroke-linejoin="round"/>`};
+const gear=(x,y,r,c)=>{let s='';for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=`<rect x="${x-2}" y="${y-r-3}" width="4" height="5" fill="${c}" stroke="${INK}" stroke-width="1" transform="rotate(${i*45} ${x} ${y})"/>`}return s+`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${r*.35}" fill="${PAP}" stroke="${INK}" stroke-width="1"/>`};
+const badge=(x,y,t,c='#ff5a36')=>`<circle cx="${x}" cy="${y}" r="9" fill="${c}"/>`+T(x,y+3.2,t,{c:'#fff',fs:9});
+const lines=(x,y,w,n,g=7)=>{let s='';for(let i=0;i<n;i++)s+=`<path d="M${x} ${y+i*g}h${w*(i%3==2?.6:1)}" stroke="${INK}" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>`;return s};
+
+const teddy=(x,y)=>`<g stroke="${INK}" stroke-width="1.4"><circle cx="${x-4}" cy="${y-13}" r="2.4" fill="#c98b4f"/><circle cx="${x+4}" cy="${y-13}" r="2.4" fill="#c98b4f"/><ellipse cx="${x}" cy="${y}" rx="6.5" ry="6" fill="#c98b4f"/><circle cx="${x}" cy="${y-9}" r="5" fill="#c98b4f"/></g><circle cx="${x-1.8}" cy="${y-10}" r=".9" fill="${INK}"/><circle cx="${x+1.8}" cy="${y-10}" r=".9" fill="${INK}"/>`;
+const breath=(x,y,n=3,c='#4d96ff')=>{let o='';for(let i=0;i<n;i++)o+=`<path d="M${x} ${y+i*6}q3-3 6 0t6 0t6 0" stroke="${c}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;return o};
+const flower=(x,y)=>`<path d="M${x} ${y}v20" stroke="#1f9e5a" stroke-width="2"/>`+[0,72,144,216,288].map(a=>`<circle cx="${(x+5*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(y+5*Math.sin(a*Math.PI/180)).toFixed(1)}" r="3.6" fill="${C1}" stroke="${INK}" stroke-width="1"/>`).join('')+`<circle cx="${x}" cy="${y}" r="2.6" fill="${C3}" stroke="${INK}" stroke-width="1"/>`;
+const candle=(x,y,lit=1)=>`<rect x="${x-4}" y="${y}" width="8" height="20" rx="1.5" fill="${C2}" stroke="${INK}" stroke-width="1.4"/><path d="M${x} ${y}v-3" stroke="${INK}" stroke-width="1.2"/>`+(lit?`<path d="M${x} ${y-12}q5 5 0 9q-5-4 0-9z" fill="${C3}" stroke="#e07b00" stroke-width="1.2"/>`:`<path d="M${x} ${y-4}q-3-4 0-7q3-3 0-6" stroke="var(--mute)" stroke-width="1.2" fill="none"/>`);
+const tablet=(x,y)=>`<rect x="${x-14}" y="${y-10}" width="28" height="20" rx="3" fill="#3a3550" stroke="${INK}" stroke-width="1.5"/>`+T(x,y+3,'OFF',{fs:7,c:'#fff'});
+const boxb=(lab)=>`<rect x="38" y="16" width="44" height="44" rx="3" fill="none" stroke="#ff5a36" stroke-width="2.2"/>`+`<path d="M38 52V26M46 16h26M82 24v26M74 60H48" stroke="#ff5a36" stroke-width="2.2" marker-end="url(#ah)" fill="none"/>`+(lab?T(28,41,'in 4',{fs:8,a:'end'})+T(60,11,'hold 4',{fs:8})+T(92,41,'out 4',{fs:8,a:'start'})+T(60,74,'hold 4',{fs:8}):'');
+const sense=(x,y,n,w)=>badge(x,y,n,'#a0522d')+T(x,y+20,w,{fs:8});
+
+/* ---------- toothpick grid ---------- */
+const H=[[40,15,60,15],[60,15,80,15],[40,37,60,37],[60,37,80,37],[40,59,60,59],[60,59,80,59]];
+const V=[[40,15,40,37],[40,37,40,59],[60,15,60,37],[60,37,60,59],[80,15,80,37],[80,37,80,59]];
+const grid=(hi=[],gone=[])=>[...H,...V].map((s,i)=>gone.includes(i)?'':sk(...s,hi.includes(i)?'#e53935':'var(--stick)')).join('');
+
+/* ---------- house plan ---------- */
+const house=(route)=>`<rect x="14" y="10" width="92" height="66" rx="3" fill="${PAP}" stroke="${INK}" stroke-width="2"/><path d="M60 10v28M14 38h92M76 38v38" stroke="${INK}" stroke-width="1.6"/><path d="M28 76h12" stroke="var(--bg)" stroke-width="3"/>`+
+ T(37,22,'hall',{fs:7,c:'var(--mute)'})+T(83,22,'kitchen',{fs:7,c:'var(--mute)'})+T(45,70,'lounge',{fs:7,c:'var(--mute)'})+T(91,70,'bed',{fs:7,c:'var(--mute)'})+
+ (route?`<path d="M34 84V58Q34 30 40 30H84Q96 30 96 50V58" fill="none" stroke="#ff5a36" stroke-width="2.2" stroke-dasharray="4 3"/>`:'');
+
+/* ---------- logic grid ---------- */
+const lg=(marks)=>{let s=`<g font-family="Nunito">`;const rows=['Sam','Mia','Leo'],cols=['cat','dog','bird'];
+ cols.forEach((c,i)=>s+=T(52+i*22,18,c,{fs:7.5}));rows.forEach((r,j)=>s+=T(36,33+j*18,r,{fs:8,a:'end'}));
+ for(let j=0;j<3;j++)for(let i=0;i<3;i++){s+=`<rect x="${41+i*22}" y="${22+j*18}" width="22" height="18" fill="${PAP}" stroke="${INK}" stroke-width="1.2"/>`;const m=marks[j*3+i];if(m=='x')s+=xx(52+i*22,31+j*18);if(m=='v')s+=chk(52+i*22,31+j*18)}
+ return s+'</g>'};
+
+/* ---------- data ---------- */
+const S=(...a)=>`<svg viewBox="0 0 120 90" role="img">${a.join('')}</svg>`;
+const D=[
+// ---- 4 to 6
+{a:0,t:"What's missing?",w:"Holding a picture in mind and comparing it builds short-term visual memory.",k:'Memory',m:'5 min',mat:'4 to 6 small toys, a cloth',st:[
+ ["Look at the toys together for 10 seconds.",S(tray(14,46,92,30),ball(30,60),blk(50,60),star(70,60),car(90,62),timer(60,22,''),T(78,25,'10 sec',{fs:9,a:'start'}))],
+ ["Cover them up and secretly take one away.",S(tray(14,46,92,30),cloth(18,40,84,34),star(100,20),arr(84,40,98,28,4),T(34,22,'shh!',{fs:11}))],
+ ["Uncover. Can your child spot what's gone?",S(tray(14,46,92,30),ball(30,60),blk(50,60),`<rect x="62" y="52" width="16" height="16" rx="4" fill="none" stroke="#ff5a36" stroke-width="2" stroke-dasharray="3 2"/>`,T(70,64,'?',{fs:12,c:'#ff5a36'}),car(90,62),bub(60,14,'The star!','n',9))]]},
+{a:0,t:"Simon says, slow and fast",w:"Waiting for the cue trains impulse control: stopping before acting.",k:'Attention',m:'5 min',mat:'Nothing',st:[
+ ["\"Simon says hands up!\" Your child copies.",S(gnd,fig(32,.95,'stand'),fig(88,.72,'up'),bub(42,4,'Simon says: hands up!','l',7.5))],
+ ["No \"Simon says\"? Then stay still.",S(gnd,fig(32,.95,'point'),fig(88,.72,'stand'),bub(40,6,'Touch your nose!'),chk(104,40))],
+ ["Speed up the calls to make it trickier.",S(gnd,fig(32,.95,'up'),fig(88,.72,'up'),zip(78,32),bub(40,6,'Faster!'))]]},
+{a:0,t:"Freeze dance",w:"Stopping on a signal while excited is real practice in self-control.",k:'Attention',m:'5 min',mat:'Music',st:[
+ ["Dance while the music plays.",S(gnd,fig(60,.9,'dance'),note(22,30),note(92,22),note(98,56))],
+ ["Music stops? Freeze like a statue!",S(gnd,fig(60,.9,'star'),`<rect x="16" y="20" width="5" height="16" rx="1.5" fill="#ff5a36"/><rect x="25" y="20" width="5" height="16" rx="1.5" fill="#ff5a36"/>`,T(98,16,'Freeze!',{fs:10}))],
+ ["Call a shape to freeze in: tall, tiny or star.",S(gnd,fig(60,.9,'tiny'),bub(60,10,'Tiny!','n',9))]]},
+{a:0,t:"Pattern beads",w:"Spotting and continuing a rule is an early step toward maths thinking.",k:'Logic',m:'5 to 10 min',mat:'Beads, blocks or crayons in 2 to 3 colours',st:[
+ ["Start a pattern: red, blue, red, blue...",S(`<path d="M8 45H112" stroke="${INK}" stroke-width="1.5"/>`,bead(18,45,C1),bead(32,45,C2),bead(46,45,C1),bead(60,45,C2),`<circle cx="78" cy="45" r="5.5" fill="none" stroke="#ff5a36" stroke-width="2" stroke-dasharray="3 2"/>`,T(78,66,'next?',{fs:9,c:'#ff5a36'}))],
+ ["Your child adds the next bead.",S(`<path d="M8 45H112" stroke="${INK}" stroke-width="1.5"/>`,bead(18,45,C1),bead(32,45,C2),bead(46,45,C1),bead(60,45,C2),bead(78,24,C1),arr(78,32,78,40),chk(96,46))],
+ ["Make it harder: red, blue, blue...",S(`<path d="M6 45H114" stroke="${INK}" stroke-width="1.5"/>`,bead(14,45,C1),bead(27,45,C2),bead(40,45,C2),bead(53,45,C1),bead(66,45,C2),bead(79,45,C2),`<circle cx="96" cy="45" r="5.5" fill="none" stroke="#ff5a36" stroke-width="2" stroke-dasharray="3 2"/>`,T(96,66,'?',{fs:11,c:'#ff5a36'}))]]},
+{a:0,t:"Sorting game",w:"Sorting one way, then switching rules, builds flexible thinking.",k:'Logic',m:'5 min',mat:'Mixed household items',st:[
+ ["Tip out a mixed pile of things.",S(ball(40,58,6,C1),blk(55,52,10,C2),star(70,60,7,C3),ball(52,68,4,C2),blk(80,68,8,C1),star(36,72,5,C2),ball(68,44,5,C3),blk(88,52,12,C3),T(60,24,'mixed up!',{fs:10}))],
+ ["Sort them by colour, then by size.",S(`<path d="M10 54h30l-4 18H14zM45 54h30l-4 18H49zM80 54h30l-4 18H84z" fill="${PAP}" stroke="${INK}" stroke-width="1.5"/>`,ball(20,48,5,C1),blk(31,48,8,C1),ball(55,48,5,C2),star(66,48,6,C2),star(90,48,6,C3),blk(101,48,8,C3))],
+ ["Your child invents a rule. Can you guess it?",S(gnd,fig(28,.72,'point'),ball(58,74,4,C2),ball(74,72,6,C1),ball(94,68,10,C3),bub(70,12,'Guess my rule!','l'),T(76,48,'small to big',{fs:7.5,c:'var(--mute)'}))]]},
+{a:0,t:"Animal walks",w:"Moving on hands and feet builds strength, balance and body awareness.",k:'Coordination',m:'3 to 5 min',mat:'Space to move',st:[
+ ["Bear: walk on hands and feet.",S(gnd,fig(60,1,'bear'),arr(30,30,10,30))],
+ ["Crab: tummy up, walk sideways.",S(gnd,fig(60,1,'crab'),arr(84,24,108,24))],
+ ["Flamingo: balance on one leg. Then hop like a frog!",S(gnd,fig(60,.95,'flam'))]]},
+{a:0,t:"Pat your knees, cross your knees",w:"Crossing the middle of the body gets both sides working together.",k:'Cross-body',m:'2 to 3 min',mat:'A chair',st:[
+ ["Sit down and pat both knees.",S(gnd,chair(60),fig(60,1,'seat',{cross:1}),T(100,30,'pat',{fs:10}))],
+ ["Cross your arms and pat the other knees.",S(gnd,chair(60),fig(60,1,'seatX',{cross:1}),T(100,30,'cross',{fs:10}))],
+ ["Switch back and forth to a chant. Go faster!",S(gnd,chair(60),fig(60,1,'seat',{cross:1}),bub(60,4,'pat, cross, pat, cross','n',7.5),zip(36,40))]]},
+{a:0,t:"Elbow to knee march",w:"Moving and counting at once gives body and brain a job together.",k:'Cross-body',m:'2 min',mat:'Nothing',st:[
+ ["Right elbow touches left knee.",S(gnd,fig(60,1,'elR',{cross:1}))],
+ ["Now left elbow touches right knee.",S(gnd,fig(60,1,'elL',{cross:1}))],
+ ["Keep marching and count to 20 together.",S(gnd,fig(48,1,'elR',{cross:1}),badge(96,26,'20'),T(96,48,'1, 2, 3...',{fs:8}))]]},
+{a:0,t:"Cloud shapes",w:"Turning a random shape into something new stretches imagination.",k:'Creativity',m:'5 min',mat:'Paper, crayons',st:[
+ ["You draw a random squiggle.",S(paper(22,12,76,66),`<path d="M40 50c-6-14 10-20 16-10c4-12 22-6 16 6c10 2 6 16-4 12c-6 8-22 6-20-2c-10 2-14-6-8-6z" fill="none" stroke="${C2}" stroke-width="2.5" stroke-linecap="round"/>`,pencil(96,62))],
+ ["Your child turns it into a creature.",S(paper(22,12,76,66),`<path d="M40 50c-6-14 10-20 16-10c4-12 22-6 16 6c10 2 6 16-4 12c-6 8-22 6-20-2c-10 2-14-6-8-6z" fill="#dbeafe" stroke="${C2}" stroke-width="2.5" stroke-linecap="round"/><circle cx="52" cy="44" r="2" fill="${INK}"/><circle cx="62" cy="44" r="2" fill="${INK}"/><path d="M52 52q5 4 10 0M46 64v8M58 66v8M70 62v8" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>`,pencil(96,62))],
+ ["Give it a name and a story.",S(`<path d="M30 60c-6-14 10-20 16-10c4-12 22-6 16 6c10 2 6 16-4 12c-6 8-22 6-20-2c-10 2-14-6-8-6z" fill="#dbeafe" stroke="${C2}" stroke-width="2.5"/><circle cx="42" cy="54" r="2" fill="${INK}"/><circle cx="52" cy="54" r="2" fill="${INK}"/><path d="M42 62q5 4 10 0" stroke="${INK}" stroke-width="2" fill="none"/>`,bub(78,14,'Mr Wiggles!','l',9))]]},
+{a:0,t:"Story stones",w:"Fitting surprises into a story builds language and flexible thinking.",k:'Creativity',m:'5 to 10 min',mat:'5 pictures or toys in a bag',st:[
+ ["Put 5 small things in a bag.",S(bag(60,62),ball(48,40,5,C1),star(62,36),car(74,42))],
+ ["Pull one out without looking.",S(bag(46,66),star(80,28),arr(54,42,74,30,6),T(96,58,'a star!',{fs:9}))],
+ ["Add it to a silly story, one thing at a time.",S(gnd,fig(28,.9,'stand'),fig(94,.7,'up'),bub(60,6,'...and the star said hello!','n',7))]]},
+// ---- 7 to 9
+{a:1,t:"I went shopping",w:"Repeating a growing list stretches working memory a little each turn.",k:'Memory',m:'5 to 10 min',mat:'Nothing',st:[
+ ["\"I went shopping and bought apples.\"",S(gnd,fig(30,.95,'stand'),bub(64,8,'I bought apples...','l'),apple(84,52))],
+ ["Your child repeats it and adds one thing.",S(gnd,fig(90,.75,'think'),bub(56,8,'apples and a bike...','r'),apple(26,52),`<g transform="translate(46 54)"><circle cx="-7" cy="4" r="5" fill="none" stroke="${INK}" stroke-width="1.6"/><circle cx="7" cy="4" r="5" fill="none" stroke="${INK}" stroke-width="1.6"/><path d="M-7 4l5-8h7l2 8M-2 -4l-1-3" stroke="${C1}" stroke-width="1.8" fill="none"/></g>`)],
+ ["Take turns. The list keeps growing!",S(apple(20,45),T(31,48,'+',{fs:11}),`<g transform="translate(46 42)"><circle cx="-6" cy="4" r="4.5" fill="none" stroke="${INK}" stroke-width="1.5"/><circle cx="6" cy="4" r="4.5" fill="none" stroke="${INK}" stroke-width="1.5"/><path d="M-6 4l4-7h6l2 7" stroke="${C1}" stroke-width="1.8" fill="none"/></g>`,T(61,48,'+',{fs:11}),star(76,45),T(88,48,'+',{fs:11}),T(102,49,'?',{fs:14,c:'#ff5a36'}),T(60,76,'apples, bike, star...',{fs:8,c:'var(--mute)'}))]]},
+{a:1,t:"Number backwards",w:"Reversing numbers means holding and reworking them, a key memory skill.",k:'Memory',m:'3 min',mat:'Nothing',st:[
+ ["Say three numbers slowly.",S(gnd,fig(30,.95,'stand'),bub(72,14,'3 ... 8 ... 2','l',10))],
+ ["Your child says them backwards.",S(gnd,fig(90,.75,'think'),bub(50,22,'2 ... 8 ... 3!','r',10),chk(20,70))],
+ ["Got it? Add one more number next time.",S(T(60,44,'3 8 2',{fs:16}),arr(60,52,60,62),T(60,80,'5 1 9 4',{fs:16,c:'#ff5a36'}))]]},
+{a:1,t:"Opposite day",w:"Doing the opposite of a command trains the brain to override habits.",k:'Attention',m:'3 to 5 min',mat:'Nothing',st:[
+ ["\"Hands up!\" means hands down.",S(gnd,fig(30,.95,'up'),fig(88,.72,'stand'),bub(38,4,'Hands up!'),chk(106,40))],
+ ["\"Sit down!\" means stand up tall.",S(gnd,fig(30,.95,'tiny'),fig(88,.72,'up'),bub(38,10,'Sit down!'))],
+ ["\"Really jump!\" means do it for real.",S(gnd,fig(30,.95,'stand'),fig(88,.72,'up',{lift:8}),bub(40,4,'Really jump!'),`<path d="M80 80h16" stroke="var(--mute)" stroke-width="2" stroke-dasharray="2 3"/>`)]]},
+{a:1,t:"Colour word challenge",w:"Naming the ink, not the word, practises focus and self-control.",k:'Attention',m:'3 min',mat:'A card with colour words in the wrong colours',st:[
+ ["Write colour words in the wrong pens.",S(paper(14,10,92,70,0),T(38,34,'BLUE',{fs:11,c:'#e53935'}),T(84,34,'RED',{fs:11,c:'#1f9e5a'}),T(36,60,'GREEN',{fs:10,c:'#1e88e5'}),T(84,60,'YELLOW',{fs:10,c:'#7a4bd1'}))],
+ ["Say the ink colour, not the word.",S(T(30,40,'BLUE',{fs:14,c:'#e53935'}),arr(52,36,66,36),bub(88,28,'red!','n',10),xx(30,64),T(54,68,'not "blue"',{fs:8,c:'var(--mute)'}))],
+ ["Time each try. Beat your own best!",S(timer(34,40,''),T(34,68,'today',{fs:8,c:'var(--mute)'}),T(80,36,'28 sec',{fs:12,c:'#ff5a36'}),T(80,56,'best: 31',{fs:9,c:'var(--mute)'}))]]},
+{a:1,t:"20 questions",w:"Choosing questions that rule out lots of answers builds logical reasoning.",k:'Logic',m:'5 to 10 min',mat:'Nothing',st:[
+ ["Think of an animal and keep it secret.",S(gnd,fig(34,.95,'think'),thk(84,6,`<path d="M74 22l3-8 4 5h6l4-5 3 8q2 9-10 9t-10-9z" fill="${C3}" stroke="${INK}" stroke-width="1.3"/>`,40,30,62))],
+ ["Your child asks yes or no questions.",S(gnd,fig(30,.95,'stand'),fig(90,.72,'think'),bub(86,8,'Can it fly?','r'),bub(30,4,'No!','n',9))],
+ ["Guess it in 20 questions or fewer.",S(`<path d="M14 20v14M20 20v14M26 20v14M32 20v14M10 30l26-6M44 20v14M50 20v14M56 20v14" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,T(74,32,'8 asked',{fs:8,a:'start',c:'var(--mute)'}),bub(60,52,'Is it a cat?  Yes!','n',9))]]},
+{a:1,t:"Toothpick squares",w:"Trying, checking and trying again builds patient problem solving.",k:'Logic',m:'10 min',mat:'12 toothpicks or matchsticks',st:[
+ ["Build 4 small squares with 12 sticks.",S(grid())],
+ ["Take away exactly 2 sticks...",S(grid([8,3]),arr(64,26,92,12,-6),arr(72,41,98,30,-6),T(104,52,'2!',{fs:11,c:'#e53935'}))],
+ ["...so only 2 squares are left. One is big!",S(grid([],[8,3]),`<rect x="42.5" y="39.5" width="15" height="17" fill="${C3}" opacity=".45"/><rect x="36" y="11" width="48" height="52" fill="none" stroke="#ff5a36" stroke-width="1.5" stroke-dasharray="3 3" rx="2"/>`,T(60,80,'1 small + 1 big',{fs:9}))]]},
+{a:1,t:"Ball toss and count",w:"Catching while counting makes the brain handle two jobs at once.",k:'Coordination',m:'5 min',mat:'Soft ball or rolled socks',st:[
+ ["Toss the ball and count by 2s.",S(gnd,fig(24,.95,'toss'),fig(96,.72,'catch'),`<path d="M30 30Q60 -2 84 36" fill="none" stroke="#ff5a36" stroke-width="2" stroke-dasharray="3 3"/>`,ball(60,14,5),T(42,44,'2',{fs:11}),T(76,24,'4',{fs:11}))],
+ ["Each catch says the next number.",S(gnd,fig(24,.95,'catch'),fig(96,.72,'toss'),`<path d="M88 40Q60 4 34 26" fill="none" stroke="#ff5a36" stroke-width="2" stroke-dasharray="3 3"/>`,ball(56,16,5),bub(60,58,'6, 8, 10...','n',8))],
+ ["Drop it? Start again. Try 5s or 3s next.",S(gnd,fig(30,.95,'stand'),ball(70,79,5),`<path d="M64 60q4 6 6 12M72 58q2 6 0 12" stroke="var(--mute)" stroke-width="1.5" fill="none" stroke-dasharray="2 2"/>`,bub(76,18,'Back to 2!','n',9))]]},
+{a:1,t:"Cross crawl to the beat",w:"Keeping a beat with crossing moves builds rhythm and coordination.",k:'Cross-body',m:'2 to 3 min',mat:'Music',st:[
+ ["Right hand to left knee, on the beat.",S(gnd,fig(60,1,'hkR',{cross:1}),note(18,30),note(96,24))],
+ ["Left hand to right knee. Keep going!",S(gnd,fig(60,1,'hkL',{cross:1}),note(18,30),note(96,24))],
+ ["Feeling good? Try it with eyes closed.",S(gnd,fig(60,1,'hkR',{cross:1,shut:1}),T(96,26,'eyes',{fs:8}),T(96,36,'closed',{fs:8}))]]},
+{a:1,t:"Nose and ear switch",w:"Switching fast is tricky on purpose, and laughing at mistakes is part of it.",k:'Cross-body',m:'2 min',mat:'Nothing',st:[
+ ["Right hand holds nose, left hand holds right ear.",S(gnd,fig(60,1.1,'ne1',{cross:1}))],
+ ["Let go and clap once.",S(gnd,fig(60,1.1,'clap',{cross:1}),clapb(60,30))],
+ ["Swap hands. Speed up and laugh!",S(gnd,fig(60,1.1,'ne2',{cross:1}),zip(30,30))]]},
+{a:1,t:"Invent a gadget",w:"Solving a real problem in a playful way builds creative confidence.",k:'Creativity',m:'10 min',mat:'Paper, pencils',st:[
+ ["Pick an everyday problem, like lost socks.",S(sock(40,52),T(64,48,'?',{fs:20,c:'#ff5a36'}),sock(86,60,C2))],
+ ["Draw a machine that fixes it.",S(paper(14,10,92,70,0),`<rect x="30" y="30" width="44" height="34" rx="4" fill="#ffe1d6" stroke="${INK}" stroke-width="1.5"/>`,gear(44,44,7,C3),gear(60,52,5,C2),`<path d="M74 40h14v-14" fill="none" stroke="${INK}" stroke-width="2"/>`,sock(90,30))],
+ ["Label 3 parts and explain how it works.",S(paper(14,10,92,70,0),`<rect x="30" y="30" width="44" height="34" rx="4" fill="#ffe1d6" stroke="${INK}" stroke-width="1.5"/>`,gear(44,44,7,C3),gear(60,52,5,C2),badge(24,24,'1'),badge(82,44,'2'),badge(52,72,'3'))]]},
+// ---- 10 to 12
+{a:2,t:"Memory palace",w:"Linking words to places is a real memory technique your child can keep using.",k:'Memory',m:'10 min',mat:'Paper, pencil',st:[
+ ["Write down 10 random words.",S(paper(30,8,60,74,-2),T(60,24,'apple',{fs:8}),T(60,34,'kite',{fs:8}),T(60,44,'shoe',{fs:8}),T(60,54,'drum',{fs:8}),T(60,64,'moon',{fs:8}),T(60,76,'...',{fs:9}))],
+ ["Place each one in a room along a walk.",S(house(1),apple(36,58),star(48,28,6),sock(94,52,C2))],
+ ["Walk the route in your head and say them back.",S(gnd,fig(30,.95,'think',{shut:1}),thk(84,6,`<path d="M70 26h28" stroke="#ff5a36" stroke-width="2" stroke-dasharray="3 2"/>`+apple(72,20)+star(96,20,5),42,26,62))]]},
+{a:2,t:"Kim's game, advanced",w:"Spotting changes builds careful attention and visual memory.",k:'Memory',m:'5 min',mat:'15 to 20 small objects, a tray, a cloth',st:[
+ ["Study a full tray for 60 seconds.",S(tray(10,36,76,44),ball(22,48,5),blk(38,48,9),star(54,48,6),car(70,50),heart(22,68),apple(40,68),ball(56,68,4,C2),sock(72,72,C4),timer(102,22,'60s'))],
+ ["Cover it. Write every object you remember.",S(tray(8,44,44,36),cloth(10,40,40,38),paper(62,10,46,70,2),lines(70,24,30,7))],
+ ["Next round, move 3 things. What changed?",S(tray(10,22,100,56),ball(26,36,5),blk(48,36,9),star(92,62,6),car(70,40),heart(26,58),apple(48,62),arr(70,36,88,54,-8),T(96,36,'?',{fs:14,c:'#ff5a36'}))]]},
+{a:2,t:"Count and clap",w:"Following a rule while counting trains focus and quick checking.",k:'Attention',m:'3 min',mat:'Nothing',st:[
+ ["Count to 30 together, out loud.",S(T(60,42,'1  2  3  4  5  6',{fs:12}),T(60,66,'...up to 30',{fs:9,c:'var(--mute)'}))],
+ ["Clap instead of any number with a 3 in it, or that 3 goes into.",S(T(14,48,'1',{fs:12}),T(28,48,'2',{fs:12}),clapb(44,44),T(60,48,'4',{fs:12}),T(76,48,'5',{fs:12}),clapb(94,44),T(60,76,'13 and 15 are claps too',{fs:8,c:'var(--mute)'}))],
+ ["A slip? Start again from 1.",S(T(36,46,'14',{fs:13}),T(60,46,'15',{fs:13,c:'#e53935'}),xx(60,58),arr(84,40,96,58,-10),T(100,74,'1',{fs:14,c:'#ff5a36'}))]]},
+{a:2,t:"Mirror drawing",w:"Doing something hard on purpose shows how practice makes it easier.",k:'Attention',m:'5 min',mat:'Paper, pencil, a small mirror',st:[
+ ["Stand a mirror behind a paper star.",S(mirror(60,40),paper(30,50,60,30,0),starOut(60,65,12))],
+ ["Trace the star looking only in the mirror.",S(mirror(60,40),paper(30,50,60,30,0),starOut(60,65,12,INK,'3 2'),pencil(72,72,30),eye(16,30),`<path d="M24 30h20" stroke="#ff5a36" stroke-width="1.8" stroke-dasharray="3 2"/>`)],
+ ["It's hard on purpose. Watch it get easier each day.",S(`<path d="M14 80H108" stroke="${INK}" stroke-width="1.5"/>`,`<rect x="22" y="58" width="18" height="22" fill="${C2}"/><rect x="51" y="44" width="18" height="36" fill="${C2}"/><rect x="80" y="26" width="18" height="54" fill="#ff5a36"/>`,T(31,54,'day 1',{fs:7.5}),T(60,40,'day 2',{fs:7.5}),T(89,22,'day 3',{fs:7.5}))]]},
+{a:2,t:"Logic grid puzzles",w:"Using clues one step at a time builds careful, ordered reasoning.",k:'Logic',m:'10 to 15 min',mat:'A printed or hand-drawn puzzle',st:[
+ ["Draw a grid of names and pets.",S(lg(''))],
+ ["Use each clue to tick or cross boxes.",S(lg('xxv'),bub(60,76,'Sam has wings','n',7))],
+ ["Solved it? Now your child writes one for you.",S(lg('xxvvxxxvx'),T(60,86,'Sam: bird, Mia: cat, Leo: dog',{fs:7,c:'var(--mute)'}))]]},
+{a:2,t:"Mental math relay",w:"Keeping a running number in mind trains working memory and number sense.",k:'Logic',m:'5 min',mat:'Nothing',st:[
+ ["Say a chain of steps out loud.",S(gnd,fig(24,.95,'stand'),bub(72,10,'Start at 7','l',8),bub(78,32,'x2, +6, half, -4','n',8))],
+ ["Your child works it out in their head.",S(T(60,30,'7 > 14 > 20',{fs:12}),T(60,54,'> 10 > 6',{fs:12}),bub(60,64,'6!','n',9))],
+ ["Swap: now they set one for you.",S(gnd,fig(30,.95,'think'),fig(90,.75,'point'),bub(80,10,'Start at 12...','r'))]]},
+{a:2,t:"Juggling scarves or socks",w:"Tracking and catching builds hand-eye coordination and patience.",k:'Coordination',m:'5 to 10 min',mat:'2 to 3 scarves or rolled socks',st:[
+ ["Toss one scarf from hand to hand.",S(gnd,fig(60,.82,'juggle'),`<path d="M42 30Q60 -4 78 30" fill="none" stroke="#ff5a36" stroke-width="2" stroke-dasharray="3 3"/>`,scarf(60,12,C1))],
+ ["Now two, crossing in the middle.",S(gnd,fig(60,.82,'juggle'),`<path d="M42 30Q66 -4 80 30M78 30Q54 -4 40 30" fill="none" stroke="#ff5a36" stroke-width="2" stroke-dasharray="3 3"/>`,scarf(52,14,C1,-20),scarf(70,12,C2,20))],
+ ["Ready? Try three in a loop.",S(gnd,fig(60,.82,'juggle'),`<path d="M42 30Q60 -4 78 30" fill="none" stroke="#ff5a36" stroke-width="2" stroke-dasharray="3 3"/>`,scarf(48,14,C1,-20),scarf(62,8,C2),scarf(74,18,C3,20))]]},
+{a:2,t:"Lazy eights",w:"Following a moving hand with the eyes is a calm warm-up for focus.",k:'Cross-body',m:'2 min',mat:'Nothing',st:[
+ ["Draw a big sideways 8 in the air with one hand.",S(gnd,fig(84,1,'eight'),inf(36,30,52,16))],
+ ["Eyes follow your thumb the whole way.",S(eye(30,24),`<path d="M38 24Q60 10 86 30" stroke="#ff5a36" stroke-width="1.8" fill="none" stroke-dasharray="3 2"/>`,inf(48,44,56,16,'var(--mute)'),`<circle cx="86" cy="34" r="4" fill="#f4c7a1" stroke="${INK}" stroke-width="1.3"/>`)],
+ ["5 times each hand, then both hands together.",S(gnd,fig(60,1,'eight2'),inf(30,26,60,14),badge(104,70,'5'))]]},
+{a:2,t:"Opposite hands",w:"Making each hand do its own job trains coordination and concentration.",k:'Cross-body',m:'3 min',mat:'Paper, pencil',st:[
+ ["Pat your head and rub your tummy.",S(gnd,fig(60,1.05,'hb1',{cross:1}),`<path d="M45 52a7 7 0 1 0 2-6" stroke="#ff5a36" stroke-width="2" fill="none" marker-end="url(#ah)"/>`)],
+ ["\"Switch!\" Swap which hand does which.",S(gnd,fig(60,1.05,'hb2',{cross:1}),bub(96,8,'Switch!','n'))],
+ ["Then write your name with the other hand.",S(paper(14,22,92,50,0),`<path d="M24 54q4-16 8 0q2-10 6-2q3-8 7 0q2-6 5 1q3-12 7 0q4-6 6 0" stroke="${C2}" stroke-width="2" fill="none" stroke-linecap="round"/>`,pencil(92,58,25),T(60,82,'wobbly is fine!',{fs:8,c:'var(--mute)'}))]]},
+{a:2,t:"Six-word story",w:"Squeezing an idea into six words builds word choice and clear thinking.",k:'Creativity',m:'5 min',mat:'Paper',st:[
+ ["A whole story in exactly six words.",S([0,1,2,3,4,5].map(i=>`<rect x="${10+i*17.5}" y="36" width="14" height="14" rx="3" fill="${PAP}" stroke="${INK}" stroke-width="1.5"/>`+T(17+i*17.5,46,i+1,{fs:8})).join(''))],
+ ["Like: \"Lost sock found. Washing machine confessed.\"",S(paper(12,16,96,56,0),sock(22,46,C5),T(72,36,'Lost sock found.',{fs:9}),T(72,52,'Washing machine',{fs:9}),T(72,64,'confessed.',{fs:9}))],
+ ["Each pick an object and write a six-word ad.",S(`<path d="M6 38h18v20q0 5-5 5h-8q-5 0-5-5z" fill="${C2}" stroke="${INK}" stroke-width="1.5"/><path d="M24 43q6 0 6 6t-6 6" stroke="${INK}" stroke-width="2" fill="none"/>`,bub(76,22,'Holds tea.','n',8),bub(76,42,'Never complains.','n',8),bub(76,62,'Buy today!','n',8))]]},
+// ---- calm and reset
+{a:0,t:"Teddy belly breathing",k:'Calm',m:'3 min',mat:'A teddy or soft toy',w:"Slow belly breaths help the body settle, and the teddy lets your child see each breath.",st:[
+ ["Lie down with a teddy on your tummy.",S(gnd,fig(60,1,'lie',{shut:1}),teddy(56,72))],
+ ["Breathe in slowly. Watch the teddy rise up.",S(gnd,fig(60,1,'lie',{shut:1}),teddy(56,66),arr(76,70,76,52),T(90,40,'in...',{fs:10}))],
+ ["Breathe out. The teddy sinks down. Do 5.",S(gnd,fig(60,1,'lie',{shut:1}),teddy(56,72),arr(76,52,76,68),T(90,40,'out...',{fs:10}),badge(104,18,'5','#a0522d'))]]},
+{a:0,t:"Flower and candle breath",k:'Calm',m:'2 min',mat:'Nothing',w:"A long, slow breath out is one of the simplest ways to calm big feelings.",st:[
+ ["Hold a pretend flower. Smell it slowly through your nose.",S(gnd,fig(52,.95,'smell',{shut:1}),flower(42,26),breath(60,22,2))],
+ ["Now blow out a pretend candle, long and slow.",S(gnd,fig(40,.95,'stand'),breath(56,28,3),candle(92,40,0))],
+ ["Do 5 flowers and 5 candles. Notice your calm body.",S(flower(30,30),T(30,70,'smell',{fs:9}),candle(90,34),T(90,70,'blow',{fs:9}),badge(60,40,'5','#a0522d'))]]},
+{a:1,t:"Shake and freeze",k:'Calm',m:'2 min',mat:'Nothing',w:"Shaking out energy and then stopping helps your child notice their body and calm it down.",st:[
+ ["Shake your hands, then arms, then your whole body.",S(gnd,fig(60,.95,'dance'),zip(34,30),`<g transform="translate(120 0) scale(-1 1)">${zip(34,30)}</g>`)],
+ ["Count down from 10 while you shake.",S(gnd,fig(32,.95,'star'),zip(18,24),bub(80,14,'10, 9, 8...','n',9))],
+ ["Freeze! Hand on heart. Feel it slow down.",S(gnd,fig(48,.95,'hh',{shut:1}),heart(92,30,C1),T(92,56,'thump',{fs:8}),T(92,66,'thump',{fs:7,c:'var(--mute)'}))]]},
+{a:1,t:"Screen-off reset",k:'Calm',m:'3 min',mat:'Nothing, right after screen time',w:"A short move-and-breathe routine helps switch from screen mode back to the room.",st:[
+ ["Screen off. Stand up and stretch up tall.",S(gnd,fig(44,.95,'up'),tablet(92,72),arr(30,40,30,14))],
+ ["Take 5 slow breaths, in through the nose.",S(gnd,fig(44,.95,'stand',{shut:1}),breath(62,22,3),badge(100,24,'5','#a0522d'))],
+ ["Name 5 things you can see in the room.",S(gnd,fig(30,.95,'point'),eye(62,34),bub(90,12,'a lamp!','n',8),T(92,56,'1 of 5',{fs:8,c:'var(--mute)'}))]]},
+{a:2,t:"Box breathing",k:'Calm',m:'2 to 3 min',mat:'Nothing',w:"Counting even breaths gives a busy mind one calm thing to focus on.",st:[
+ ["Picture a square, or trace one with a finger.",S(boxb(0),`<circle cx="38" cy="60" r="4" fill="#f4c7a1" stroke="${INK}" stroke-width="1.5"/>`)],
+ ["In for 4 up one side, hold for 4 across, out for 4, hold for 4.",S(boxb(1))],
+ ["Go round 4 times. How does your body feel now?",S(gnd,chair(60),fig(60,1,'seat',{shut:1}),badge(100,22,'4','#a0522d'))]]},
+{a:2,t:"5 4 3 2 1 senses",k:'Calm',m:'3 min',mat:'Nothing',w:"Noticing the senses pulls attention away from worries and back to the here and now.",st:[
+ ["Name 5 things you can see.",S(eye(44,40),sense(80,36,'5','see'))],
+ ["Then 4 you can touch and 3 you can hear.",S(sense(36,36,'4','touch'),sense(84,36,'3','hear'))],
+ ["Then 2 you can smell and 1 you can taste.",S(sense(36,36,'2','smell'),sense(84,36,'1','taste'),chk(60,76))]]},
+];
+const AG=['Ages 4 to 6','Ages 7 to 9','Ages 10 to 12'];
+const AGP=['One-step rules. Stop while it is still fun.','Two-step rules and a little friendly competition.','Let them set the level and quiz you back.'];
+
+/* ---------- hero ---------- */
+document.getElementById('hero').innerHTML=`<svg viewBox="0 -24 240 174" role="img" aria-label="A parent and child doing a cross crawl, right hand to left knee">
+ <ellipse cx="120" cy="138" rx="104" ry="8" fill="rgba(0,0,0,.12)"/>
+ ${note(30,40,'var(--ink)')}${note(210,30,'var(--ink)')}${star(196,74,8)}${ball(42,96,7,C2)}
+ <g transform="translate(0 0)">${fig(96,1.9,'hkR',{cross:1,g:138})}</g>${fig(168,1.35,'hkR',{cross:1,g:138})}</svg>`;
+
+/* ---------- render ---------- */
+const card=(d,i)=>`<article class="card" data-a="${d.a}" data-k="${d.k}" style="--c:${SK[d.k]}">
+ <div class="top"><span class="chip">${d.k}</span><span>${d.m}</span></div>
+ <h3>${d.t}</h3>
+ <ol class="steps">${d.st.map((s,j)=>`<li>${s[1]}<p><span class="n">${j+1}</span>${s[0]}</p></li>`).join('')}</ol>
+ <p class="why"><b>Why it helps:</b> ${d.w}</p>
+ <p class="mat"><b>You need:</b> ${d.mat}</p>
+ <button class="go" data-i="${i}">Follow along</button></article>`;
+document.getElementById('main').innerHTML=AG.map((g,a)=>`<section class="band age" id="age-${a}" data-a="${a}"><div class="wrap"><h2>${g}</h2><p>${AGP[a]}</p><div class="grid">${D.map((d,i)=>d.a==a?card(d,i):'').join('')}</div></div></section>`).join('');
+
+/* ---------- filters ---------- */
+let fa='all',fk='all';
+try{const s=JSON.parse(localStorage.getItem('bgc-f')||'{}');fa=s.a??'all';fk=s.k??'all'}catch(e){}
+const ages=document.getElementById('ages'),skills=document.getElementById('skills');
+ages.insertAdjacentHTML('beforeend',[['all','All'],['0','4 to 6'],['1','7 to 9'],['2','10 to 12']].map(([v,l])=>`<button class="f" data-v="${v}">${l}</button>`).join(''));
+skills.insertAdjacentHTML('beforeend',[['all','All'],...Object.keys(SK).map(k=>[k,k])].map(([v,l])=>`<button class="f" data-v="${v}">${l}</button>`).join(''));
+function apply(){
+ ages.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==fa));
+ skills.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==fk));
+ document.querySelectorAll('.card').forEach(c=>c.hidden=!((fa=='all'||c.dataset.a==fa)&&(fk=='all'||c.dataset.k==fk)));
+ document.querySelectorAll('section.age').forEach(s=>s.hidden=!s.querySelector('.card:not([hidden])'));
+ try{localStorage.setItem('bgc-f',JSON.stringify({a:fa,k:fk}))}catch(e){}
+}
+/* keep the chosen filter in view in its row, and bring the first match up if the page was scrolled past it */
+function reveal(g){const b=g.querySelector('[aria-pressed=true]');if(b)g.scrollLeft+=b.getBoundingClientRect().left-g.getBoundingClientRect().left-(g.clientWidth-b.offsetWidth)/2}
+function toTop(){const s=document.querySelector('section.age:not([hidden])');if(s&&s.getBoundingClientRect().top<0)s.scrollIntoView()}
+ages.addEventListener('click',e=>{const b=e.target.closest('button');if(b){fa=b.dataset.v;apply();today();reveal(ages);toTop()}});
+skills.addEventListener('click',e=>{const b=e.target.closest('button');if(b){fk=b.dataset.v;apply();reveal(skills);toTop()}});
+apply();reveal(ages);reveal(skills);
+
+/* ---------- today's pick and stickers ---------- */
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const get=(k,v)=>{try{return JSON.parse(localStorage.getItem(k))??v}catch(e){return v}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let tdi=0;
+function today(){
+ const now=new Date(),key=ds(now),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+ const by={};D.forEach((d,i)=>{if(fa=='all'||d.a==fa)(by[d.k]=by[d.k]||[]).push(i)});
+ const ks=Object.keys(SK).filter(k=>by[k]),pool=[];
+ for(let r=0;pool.length<ks.reduce((n,k)=>n+by[k].length,0);r++)ks.forEach(k=>{if(by[k][r]!=null)pool.push(by[k][r])});
+ const off=get('bgc-off',{});const n=off.d==key?off.n:0;
+ tdi=pool[(day+n)%pool.length];const d=D[tdi];
+ document.querySelector('.today').style.setProperty('--c',SK[d.k]);
+ document.getElementById('tdimg').innerHTML=d.st[0][1];
+ document.getElementById('tdm').innerHTML=`<span class="chip">${d.k}</span><span>${d.m} · ${AG[d.a]}</span>`;
+ document.getElementById('tdh').textContent=d.t;
+ document.getElementById('tdw').innerHTML=`<b>Why it helps:</b> ${d.w}`;
+ stickers();
+}
+function streakN(){const got=new Set(get('bgc-stk',[]));const d=new Date();if(!got.has(ds(d)))d.setDate(d.getDate()-1);let n=0;while(got.has(ds(d))){n++;d.setDate(d.getDate()-1)}return n}
+function stickers(){
+ const got=new Set(get('bgc-stk',[])),out=[],d=new Date();d.setDate(d.getDate()-6);
+ for(let i=0;i<7;i++){const k=ds(d),on=got.has(k);
+  out.push(`<div class="${i==6?'td':''}"><svg viewBox="0 0 40 40" role="img" aria-label="${d.toLocaleDateString(undefined,{weekday:'long'})}: ${on?'sticker earned':'no sticker yet'}">${on?star(20,20,17,C3):starOut(20,20,16,'var(--line)','3 3')}</svg>${i==6?'Today':d.toLocaleDateString(undefined,{weekday:'narrow'})}</div>`);d.setDate(d.getDate()+1)}
+ document.getElementById('stk').innerHTML=out.join('');
+ const n=streakN();
+ document.getElementById('streak').textContent=n?`${n} day${n>1?'s':''} in a row! Finish a game to keep it going.`:'Finish any game with Follow along to earn today\'s sticker.';
+}
+function earn(){const a=get('bgc-stk',[]),k=ds(new Date());if(!a.includes(k)){a.push(k);put('bgc-stk',a.slice(-60))}stickers()}
+document.getElementById('tdnext').addEventListener('click',()=>{const k=ds(new Date()),off=get('bgc-off',{});put('bgc-off',{d:k,n:(off.d==k?off.n:0)+1});today()});
+today();
+
+/* ---------- follow along ---------- */
+const ov=document.getElementById('ov'),framed=window.top!==window;let cur=0,step=0,last=null;
+function show(){const d=D[cur];ov.style.setProperty('--c',SK[d.k]);
+ document.getElementById('ovw').innerHTML=`<b>Why it helps:</b> ${d.w}`;
+ if(step==d.st.length){const n=streakN();
+  document.getElementById('ovs').innerHTML=S(star(60,40,30,C3),T(60,86,'Well done!',{fs:11}));
+  document.getElementById('ovc').textContent=`You earned today's sticker! ${n} day${n>1?'s':''} in a row.`;
+  document.getElementById('ovd').innerHTML=d.st.map(()=>`<i class="on"></i>`).join('');
+  document.getElementById('ovp').disabled=false;document.getElementById('ovn').textContent='Close';return}
+ document.getElementById('ovm').innerHTML=`<span class="chip">${d.k}</span><span>${d.m} · ${AG[d.a]}</span>`;
+ document.getElementById('ovt').textContent=d.t;
+ document.getElementById('ovs').innerHTML=d.st[step][1];
+ document.getElementById('ovc').innerHTML=`<span class="n">${step+1}</span>`+d.st[step][0];
+ document.getElementById('ovd').innerHTML=d.st.map((_,j)=>`<i class="${j==step?'on':''}"></i>`).join('');
+ document.getElementById('ovp').disabled=step==0;
+ document.getElementById('ovn').textContent=step==d.st.length-1?'Done':'Next';}
+function open(i){cur=i;step=0;last=document.activeElement;if(!framed)history.pushState({ov:1},'');ov.classList.add('on');document.body.style.overflow='hidden';show();document.getElementById('ovn').focus()}
+function hide(){ov.classList.remove('on');document.body.style.overflow='';last&&last.focus({preventScroll:true})}
+/* the phone's Back button closes a game instead of leaving the page */
+function close(){if(!framed&&history.state&&history.state.ov)history.back();else hide()}
+addEventListener('popstate',()=>{if(ov.classList.contains('on'))hide()});
+/* swipe left for next, right for back */
+let sx=null,sy=0;
+ov.addEventListener('touchstart',e=>{sx=e.touches.length==1?e.touches[0].clientX:null;sy=e.touches[0].clientY},{passive:true});
+ov.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+ if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
+ if(dx<0){if(step<D[cur].st.length)document.getElementById('ovn').click()}else if(step>0){step--;show()}},{passive:true});
+document.getElementById('main').addEventListener('click',e=>{const b=e.target.closest('.go');if(b)open(+b.dataset.i)});
+document.getElementById('ovx').addEventListener('click',close);
+document.getElementById('ovp').addEventListener('click',()=>{if(step>0){step--;show()}});
+document.getElementById('ovn').addEventListener('click',()=>{const L=D[cur].st.length;if(step<L-1){step++;show()}else if(step==L-1){step++;earn();show()}else close()});
+document.getElementById('tdgo').addEventListener('click',()=>open(tdi));
+document.addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;
+ if(e.key=='Escape')close();if(e.key=='ArrowRight')document.getElementById('ovn').click();if(e.key=='ArrowLeft'&&step>0){step--;show()}});
+
+/* ---------- offline ---------- */
+if(!framed&&'serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
