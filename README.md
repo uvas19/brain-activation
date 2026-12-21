@@ -22,3 +22,4 @@ To change the page later, edit `public/index.html` and run the last line again.
 Stickers and filters are saved in the browser on each device, so each device keeps its own.
 # brain-activation
 # brain-activation
+# brain-activation
